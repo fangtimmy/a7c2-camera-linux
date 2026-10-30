@@ -1,0 +1,26 @@
+A7C II chroot + IceWM/VNC success
+=================================
+
+Camera: ILCE-7CM2, USB 054C:0E8A, Wi-Fi 10.138.245.244/24
+Host:   10.138.245.248/24
+Rootfs: Debian 12 bookworm arm64 on ext2, mounted at /tmp/a7root
+Kernel: 4.9.337-scel+ (no ext4 driver; ext2 works)
+Mount:  /dev/mmca -> /tmp/a7root, plus proc/sys/dev/devpts/tmp/run
+Display: Xvfb :0 1280x720x24
+Desktop: IceWM (taskbar, menus, multiple workspaces)
+VNC:    x11vnc 0.9.16 on 0.0.0.0:5900, password a7c2
+Client: 10.138.245.248 connected successfully
+
+Why IceWM:
+- XFCE 4.18 starts, but on the camera its xfce4-panel stays 10x10 and
+  xfdesktop never maps a window, so the screen is black.
+- The same XFCE image/config works in a Docker container on the host.
+- IceWM is lightweight and works reliably within the camera's ~229 MiB RAM.
+
+Screenshot: results/screenshots/icewm.png
+Process/memory proof: results/screenshots/icewm-processes.png
+
+Notes:
+- No firmware, settings, calibration or boot-chain writes.
+- Only the SD ext2 rootfs and runtime mounts are used.
+- Stop by powering off the camera; do not pull the SD card while running.

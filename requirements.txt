@@ -1,0 +1,6 @@
+numpy
+pyusb
+libusb-package
+pycryptodomex
+pyelftools
+ziglang==0.13.0

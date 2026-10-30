@@ -1,0 +1,160 @@
+ILCE-7CM2 read-only native probe summary
+=========================================
+
+Date: 2026-10-29 (host clock)
+Method: one read-only AArch64 worker staged as /tmp/jiritsu/libJit.so,
+        executed by the camera's Jiritsu loader, then unlinked.
+Writes: only /tmp/jiritsu/libJit.so and /tmp/jiritsu/a7c2.probe.result,
+        both verified removed before the service session closed.
+No firmware, settings, mount, memory, preload or calibration writes.
+
+Kernel
+------
+Linux version 4.9.337-scel+ (jp10239@dic-build-scm-u20-006)
+gcc 6.4.0 (20201211 (Sony CE Linux 14.0.1.0))
+#1 SMP PREEMPT Sat Oct 11 04:09:59 JST 2025
+boot_id: 25f84b66-5c7b-474c-89f9-8c3426413609
+
+CPU
+---
+4 x ARM Cortex-A53
+  implementer 0x41, part 0xd04, revision 2
+  features: fp asimd aes pmull sha1 sha2 crc32
+  online: 0-3; process affinity: 0-2
+BogoMIPS: 4.00
+
+Memory
+------
+MemTotal:      234240 kB (~228.75 MiB)
+MemFree:        31588 kB
+MemAvailable:   67828 kB
+Swap:               0 kB
+Kernel cmdline: mem=4G plus many reserved regions
+  memrsv=0x400000@0x402000000
+  memrsv=0x00001000@0x400000000
+  memrsv=0x00060000@0x400020000
+  memrsv=0x01000000@0x401000000:ex
+  memrsv=0x00200000@0x403e00000:uc
+  memrsv=0x00C00000@0x404000000
+  memrsv=0x00400000@0x404C00000:uc
+  memrsv=0x01000000@0x405000000
+  memrsv=0x00200000@0x410000000
+  memrsv=0x0BE00000@0x410200000:uc
+  memrsv=0x02000000@0x422000000
+  memrsv=0x0C400000@0x424000000
+  memrsv=0xCFC00000@0x430400000:uc
+  wbimem=0x00022000@0x403E00000
+  wbimem=0x00780000@0x405000000
+  wbimem=0x00224000@0x410200000
+  wbimem=0x00BA0000@0x410524000
+
+Boot / init
+-----------
+cmdline: init=/sbin/init root=/dev/ram0 rootfstype=ext2
+         console=ttynull0 wdt.timeout=500 wdt.mode=1
+         exception.reboot=1 exception.stop=1 warm.mode=2
+         cfg.uart=1 coredump.coremode=1
+PID 1: /bin/busybox sh /sbin/init2  (name "init2", root, 128 kB RSS)
+Main app process: /usr/bin/im.elf  (name "im.elf", PID 532, PPid 1)
+  Uid/Gid 0, 215 threads
+  VmSize ~5.79 GB, VmRSS ~3.80 GB (mostly /dev/mem and /dev/stream2 mappings)
+  maps /usr/lib/appFw.so, /dev/mem, /dev/stream2, /dev/uipc,
+  /tmp/jiritsu/libJit.so (the transient worker), plus ~128 /usr/lib libraries.
+
+Storage
+-------
+pnflasha total 1,908,736 kB (~1.82 GiB), mmca total 62,533,632 kB (~59.6 GiB SD)
+
+pnflasha1    24512 kB
+pnflasha2    20480 kB   /setting   vfat rw
+pnflasha3    76800 kB   /system    vfat rw
+pnflasha4    12288 kB
+pnflasha5   307200 kB
+pnflasha6    25600 kB   /tmp/jiritsu vfat rw
+pnflasha7    16384 kB   /          ext2 ro
+pnflasha8    65536 kB   /cp        vfat rw
+pnflasha10   12288 kB   /tmp,/etc,/var vfat rw (same device)
+pnflasha11  307200 kB   /log       vfat rw
+pnflasha12   40960 kB   /cert      vfat rw
+pnflasha13    4096 kB
+pnflasha15  788480 kB   /usr       ext2 ro
+pnflasha18   20480 kB   /lens      vfat rw
+pnflasha22   66560 kB   /usr/data/ai_dict/usr vfat rw
+pnflasha23   65536 kB
+pnflasha30   22528 kB   /usr/data/lut vfat rw
+nflashaB0/B1  4096 kB each
+mmca        62533632 kB  SD card
+mmca1       62517248 kB  SD card partition
+
+tmpfs:
+  /tmp_wbshd     tmpfs  rw
+  /tmp_ipsec     tmpfs  128k
+  /tmp_cloud     tmpfs  128k
+  /tmp_bt        tmpfs  1024k
+  /tmp_network   tmpfs  1024k
+  /dev           devtmpfs 108768k
+  /sys/kernel/debug debugfs rw
+
+Device tree / SoC
+-----------------
+model:      CXD90057
+compatible: cxd,cxd90057
+iomem:
+  System RAM        0x400000000-0x4ffffffff (4 GB window)
+  Kernel code       0x400080000-0x40062ffff
+  Kernel data       0x400680000-0x40072efff
+  serial@f1000000..f1004000 (5 UARTs)
+  i2c0 @ f1012000, i2c1 @ f1013000
+  spi0..spi4 @ f1017000..f101b000 (ssp-pl022)
+  mdma @ f1057000
+  usb @ f10cc100
+  ctrlreg @ f7000000-f737ffff
+  phy_reg @ f11c0000-f11fffff
+  PCIe MEM @ dffe0000
+
+Character devices
+-----------------
+mem, tty, console, ptmx, misc, input, sound, fb, video4linux,
+i2c, alsa, ptm, pts, spi, usb, usb_device, ttyAMA, gpio, pcidma,
+ttynull, usb/event, usb/gadgetcore, usb/otgcore, usb/usbcore,
+usb/scsi, usb/massstorage, usb/sicd_core, usb/sicd_data,
+usb/sicd_event, usb/sen, usb/ter, usb/usb_extcmd, usb/cur,
+usb/kikilog, usb/portmon, usb/buspwric, usb/buspwr, usb/usbg_bspwr,
+ms-char, mcmn, stream, stream2, mmca-char, mmcb-char, mmcc-char,
+ldec, uipc, backup, dma330, media, nvme, uio
+
+Block devices
+-------------
+ramdisk, blkext, loop, sd, sr, pnflasha, compswap
+
+Interrupts (highlights)
+-----------------------
+GIC-0, arch_timer, liro-32..liro-70 (Sony custom interrupt sources),
+PCIeDMAC, vbus0/vbus1, remote, pcie_ep_int_lo/hi
+
+Mounted libraries of interest (from /proc/self/maps)
+----------------------------------------------------
+/usr/bin/im.elf
+/usr/lib/appFw.so
+/usr/lib/libJiritsu.so
+/usr/lib/libBackupManager.so
+/usr/lib/libbackup.so
+/usr/lib/libInfraSSHManager.so
+/usr/lib/libInfraMscServer.so
+/usr/lib/libInfraPtpControl.so
+/usr/lib/libInfraExtCmdSvc.so
+/usr/lib/libInfraBluetooth*.so
+/usr/lib/libkvsWebrtc*.so
+/usr/lib/libcurl.so.4.8.0
+/usr/lib/libcrypto.so.3
+/usr/lib/libSTMcmdexecute.so
+/usr/lib/AdjChkConfig.so
+/lib/libc-2.25.so, /lib/ld-2.25.so
+
+Cleanup / restore
+-----------------
+- /tmp/jiritsu/libJit.so: removed by worker, verified absent.
+- /tmp/jiritsu/a7c2.probe.result: removed by host, verified absent.
+- Service session stopped; camera returned to 054C:0E8A.
+- Camera volumes remounted: "Untitled" (exFAT) and "PMHOME" (FAT32).
+- No firmware, settings, calibration, mount, memory or preload writes.
